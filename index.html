@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>a little question ♡</title>
+    <style>
+        :root {
+            --pink: #ff72a6;
+            --dark: #812c58;
+            --paper: #ffe1ed;
+            --edge: #bd477a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #ffc6dc, #ffe9f1);
+            font-family: 'Courier New', monospace;
+            color: var(--dark);
+            display: grid;
+            place-items: center;
+            padding: 22px
+        }
+
+        main {
+            width: min(100%, 470px);
+            min-height: 570px;
+            background: var(--paper);
+            border: 4px solid var(--edge);
+            box-shadow: 9px 9px 0 #b7497b;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .top {
+            background: #f78cb7;
+            padding: 12px 15px;
+            border-bottom: 4px solid var(--edge);
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .screen {
+            padding: 30px 23px;
+            text-align: center;
+            display: none;
+            animation: fade .3s
+        }
+
+        .screen.active {
+            display: block
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(7px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .heart {
+            font-size: 65px;
+            margin: 16px 0;
+            animation: pulse 1.6s infinite
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.12)
+            }
+        }
+
+        h1 {
+            font-size: clamp(25px, 6vw, 35px);
+            line-height: 1.3;
+            margin: 16px 0
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.7
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 25px 0
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            background: #fff3f8;
+            border: 2px solid var(--edge);
+            box-shadow: 3px 3px 0 var(--edge);
+            color: var(--dark);
+            padding: 12px 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform .15s
+        }
+
+        button:hover {
+            transform: translateY(-2px)
+        }
+
+        button.primary {
+            background: var(--pink);
+            color: #fff;
+            font-size: 20px;
+            padding: 14px 35px
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #8b2bff;
+            outline-offset: 3px
+        }
+
+        #no {
+            font-size: 11px;
+            align-self: center
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            margin: 22px 0 8px;
+            font-weight: bold
+        }
+
+        input[type=date],
+        input[type=time] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--edge);
+            background: #fff8fb;
+            color: var(--dark);
+            font-size: 17px
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 24px 0
+        }
+
+        .choices button {
+            font-size: 13px;
+            min-height: 66px
+        }
+
+        .choices button.selected {
+            background: var(--pink);
+            color: white
+        }
+
+        .note {
+            background: #fff8fb;
+            border: 3px solid var(--edge);
+            padding: 22px 16px;
+            text-align: left;
+            margin: 20px 0;
+            box-shadow: 5px 5px 0 #f8a5c6;
+            white-space: pre-line;
+            line-height: 1.7;
+            font-size: 14px
+        }
+
+        .small {
+            font-size: 12px;
+            opacity: .8
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            opacity: .65;
+            pointer-events: none
+        }
+
+        #confetti {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            overflow: hidden
+        }
+
+        .float {
+            position: absolute;
+            animation: rise 3s linear forwards;
+            font-size: 22px
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(100px);
+                opacity: 1
+            }
+
+            to {
+                transform: translateY(-650px);
+                opacity: 0
+            }
+        }
+
+        #yes {
+            max-width: 100%;
+            transition: font-size .25s, padding .25s, transform .15s
+        }
+
+        .decline {
+            font-size: 12px;
+            box-shadow: none;
+            background: transparent;
+            border: 0;
+            text-decoration: underline;
+            padding: 10px
+        }
+
+        #s1 {
+            padding-bottom: 45px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="top"><span>♡ a_little_question.exe</span><span>□ ×</span></div>
+        <div id="confetti"></div>
+        <section class="screen active" id="s1">
+            <div class="heart">💌</div>
+            <p>hey Mykala, i have a tiny question...</p>
+            <h1>Mykala, will you go on a date with me?</h1>
+            <p>no pressure, just thought it'd be fun ♡</p>
+            <div class="buttons"><button id="yes" class="primary" onclick="go(2);hearts()">YES ♡</button><button id="no"
+                    onclick="noThanks()">no thanks</button></div>
+            <p class="small" id="noMessage" aria-live="polite"></p>
+        </section>
+        <section class="screen" id="s2">
+            <div class="heart">📅</div>
+            <h1>pick a date!</h1>
+            <p>when are you free?</p><label for="day">the day</label><input id="day" type="date"><label for="time">the
+                time (optional)</label><input id="time" type="time">
+            <div class="buttons"><button onclick="go(1)">back</button><button class="primary"
+                    onclick="nextDate()">continue →</button></div>
+            <p id="dateError" class="small" role="status"></p>
+        </section>
+        <section class="screen" id="s3">
+            <div class="heart">🎀</div>
+            <h1>what would you like to do?</h1>
+            <p>you get to pick our little adventure</p>
+            <div class="choices" id="choices">
+                <button onclick="pick(this,'Coffee & walk ☕')">
+                    ☕ coffee & walk
+                </button>
+                
+                <button onclick="pick(this,'Dinner date 🍝')">
+                    🍝 dinner date
+                </button>
+                
+                <button onclick="pick(this,'Movie night 🎬')">
+                    🎬 movie night
+                </button>
+            </div>
+            
+            <div class="buttons"><button onclick="go(2)">back</button><button class="primary" onclick="finish()">lock it
+                    in ♡</button></div>
+            <p id="choiceError" class="small" role="status"></p>
+        </section>
+        <section class="screen" id="s4">
+            <div class="heart">💗</div>
+            <h1>it's a date!</h1>
+            <div class="note" id="note"></div>
+            <p class="small">Send me your choices so I can plan something nice ♡</p>
+            <div class="buttons"><button class="primary" onclick="share()">share our plan 💌</button><button
+                    onclick="go(2)">edit</button></div>
+            <p id="shareStatus" class="small" role="status"></p>
+        </section>
+        <section class="screen" id="s5">
+            <div class="heart">🌷</div>
+            <h1>that's totally okay!</h1>
+            <p>thanks for being honest. no pressure at all ♡</p>
+            <div class="buttons"><button onclick="go(1)">back</button></div>
+        </section>
+        <div class="footer">made with a little courage ♡</div>
+    </main>
+    <script>
+        let chosen = ''; const $ = id => document.getElementById(id); function go(n) {document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $('s' + n).classList.add('active')} let noCount = 0; function noThanks() {noCount++; const y = $('yes'); const size = Math.min(20 + noCount * 9, 64); y.style.fontSize = size + 'px'; y.style.padding = `${Math.min(14 + noCount * 5, 36)}px ${Math.min(35 + noCount * 7, 65)}px`; $('noMessage').textContent = ['oops, the YES button grew!', 'it has a mind of its own 😂', 'okay, this button is getting ridiculous ♡'][Math.min(noCount - 1, 2)];} function nextDate() {if (!$('day').value) {$('dateError').textContent = 'pick a day first ♡'; return } const d = new Date($('day').value + 'T12:00:00'); if (d < new Date(new Date().toDateString())) {$('dateError').textContent = 'pick a future day ♡'; return } $('dateError').textContent = ''; go(3)} function pick(el, v) {chosen = v; document.querySelectorAll('#choices button').forEach(b => b.classList.remove('selected')); el.classList.add('selected'); $('choiceError').textContent = ''} function plan() {const d = new Date($('day').value + 'T12:00:00').toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}); return `date: ${d}\ntime: ${$('time').value || 'we can figure it out'}\nplan: ${chosen}\n\ni'm really looking forward to getting to know you better ♡`} function finish() {if (!chosen) {$('choiceError').textContent = 'choose one first ♡'; return } $('note').textContent = 'to: Mykala ♡\n\n' + plan() + '\n\n— Yuswin ♡'; go(4); hearts()} async function share() {const msg = 'Our date plan ♡\n' + plan(); if (navigator.share) {try {await navigator.share({title: 'Our date plan ♡', text: msg}); return } catch (e) {if (e.name === 'AbortError') return } } try {await navigator.clipboard.writeText(msg); $('shareStatus').textContent = 'Copied! Send it to me 💌'} catch (e) {$('shareStatus').textContent = 'Copy the plan above and send it to me ♡'} } function hearts() {const c = $('confetti'); for (let i = 0; i < 17; i++) {const el = document.createElement('span'); el.className = 'float'; el.textContent = ['💗', '♡', '💕', '✨'][i % 4]; el.style.left = Math.random() * 95 + '%'; el.style.top = 50 + Math.random() * 35 + '%'; el.style.animationDelay = Math.random() * 1.2 + 's'; c.appendChild(el); setTimeout(() => el.remove(), 4500)} } $('day').min = new Date().toLocaleDateString('en-CA');
+    </script>
+</body>
+
+</html>
